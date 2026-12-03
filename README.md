@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SafeAI Operations Dashboard
+
+A full-stack operations dashboard built as part of the SafeAI Full-Stack Engineer assignment.
+
+The dashboard helps an operations team monitor service usage, request errors, and costs across different services.
+
+## Features
+
+- **Usage API:** Serves service usage data through a Next.js API route.
+- **Operations Dashboard:** Displays service usage records in a structured table.
+- **Key Metrics:**
+  - Total Requests
+  - Error Rate
+  - Total Cost
+- **Service Filter:** Filter records and metrics by selecting a specific service.
+- **Data Quality Handling:**
+  - Validates incoming records.
+  - Normalizes service names.
+  - Removes exact duplicate records.
+  - Handles missing latency values.
+  - Identifies negative cost records.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Node.js
+
+## Project Structure
+
+```text
+project/
+├── data/
+│   └── service-usage.json
+├── src/
+│   └── app/
+│       ├── api/
+│       │   └── usage/
+│       │       └── route.ts
+│       └── dashboard/
+│           └── page.tsx
+├── package.json
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd safeai-operations-dashboard
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open the dashboard
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Visit:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+http://localhost:3000/dashboard
+```
 
-## Learn More
+## API Endpoint
 
-To learn more about Next.js, take a look at the following resources:
+The project provides the following API endpoint:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+GET /api/usage
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+It returns the processed service usage records along with a data quality summary.
 
-## Deploy on Vercel
+## Data Handling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The dashboard processes the provided JSON dataset while preserving important data-quality information.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Exact duplicate records are removed.
+- Service names are normalized to lowercase.
+- Records with missing latency values are retained and displayed as `N/A`.
+- Negative cost records are retained in the table and excluded from the total cost calculation.
+
+## Future Improvements
+
+Potential improvements include:
+
+- Date range filtering
+- Search functionality
+- Service performance anomaly insights
+- Automated tests for data processing
+
+## Author
+
+Adarsh
+
